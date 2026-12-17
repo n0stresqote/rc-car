@@ -3,10 +3,7 @@
 
 //File imports
 #include "joystickController.h"
-
-//Definitions
-#define JOY_X_PIN 34
-#define JOY_Y_PIN 35
+#include "pins.h" 
 
 //Global file variables
 int xJoystickCalibratedValue;

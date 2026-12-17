@@ -1,5 +1,0 @@
-void calibrateJoysticks(){
-    
-}
-
-float transformValue();
