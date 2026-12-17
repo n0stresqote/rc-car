@@ -26,14 +26,14 @@ void setup(){
 
 void loop(){
   joystickValues jsValues = readJoysticks();
-  controlPacket packet;
-  packet.x = jsValues.x;
-  packet.y = jsValues.y;
-
+  controlPacket outcomingPacket;
+  outcomingPacket.x = jsValues.x;
+  outcomingPacket.y = jsValues.y;
 
   Serial.printf("X: %5d | Y: %5d\r", jsValues.x, jsValues.y);
-  sendPacket(packet);
-  delay(20);
+  sendPacket(outcomingPacket);
+  isSignalActive(); //TODO: Connection loss warn: LED/Buzzer, display
+  //TODO: implement telemtry displaying
 }
 
 void hardwareSettings(){

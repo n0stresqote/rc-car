@@ -1,20 +1,21 @@
+//Library imports
 #include <Arduino.h>
-#include "getMAC.h"
-#include "joystickController.h"
 
-#define LED_BUILTIN 2
+//FIle imports
+#include "getMAC.h"
+#include "pins.h"
+
+void hardwareSetup();
 
 void setup() {
   Serial.begin(115200);
-  pinMode(LED_BUILTIN, OUTPUT);
-  delay(500);
-
-  getAddress();
+  hardwareSetup();
 }
 
 void loop() {
-  digitalWrite(LED_BUILTIN, HIGH);
-  delay(200);
-  digitalWrite(LED_BUILTIN, LOW);
-  delay(200);
+
+}
+
+void hardwareSetup(){
+  pinMode(LED_BUILTIN, OUTPUT);
 }
