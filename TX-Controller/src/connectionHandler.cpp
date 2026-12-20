@@ -12,6 +12,9 @@
 uint8_t receiverAddress[] = {0x58, 0x2A, 0xBD, 0x60, 0xB7, 0x00};
 esp_now_peer_info_t peerInfo;
 bool isConnected = false;
+int8_t rssi;
+int FAILSAFE_TIMEOUT_MS = 250;
+volatile unsigned long lastPacketTime;
 
 telemetryPacket incomingPacket;
 
@@ -48,19 +51,35 @@ void sendPacket(controlPacket outcomingPacket){
 }
 
 void onDataReceive(const esp_now_recv_info_t *info, const uint8_t *incomingData, int len){
-    memcpy(&incomingPacket, incomingData, sizeof(incomingData));
-    lastPacketTime = millis();
+    if(len == sizeof(incomingData)){
+        memcpy(&incomingPacket, incomingData, sizeof(incomingData));
+        rssi = info->rx_ctrl->rssi;
+        lastPacketTime = millis();
+    }
 }
 
-void getLatestPacket(){
-    
+telemetryPacket getLatestPacket(){
+    return incomingPacket;
 }
 
 bool isSignalActive(){
-    if (millis() - lastPacketTime < FAILSAFE_TIMEOUT_MS){
+    if (millis() - lastPacketTime < FAILSAFE_TIMEOUT_MS && lastPacketTime != 0){
         return true;
     }
     else{
         return false;
     }
+}
+
+int8_t getSignalStrength(){
+    return rssi;
+}
+
+int8_t getSignalStrengthTranslated(){ //Translate dB signal values into 0-5 for user readability
+    if (rssi > -50){return 5;}
+    else if (rssi > -65){return 4;}
+    else if (rssi > -75){return 3;}
+    else if (rssi > -85){return 2;}
+    else if (rssi > -95){return 1;}
+    else{return 0;}
 }

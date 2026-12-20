@@ -1,21 +1,22 @@
-//Settings
-#pragma once
+    //Settings
+    #pragma once
 
-//Library imports
-#include <esp_now.h>
+    //Library imports
+    #include <esp_now.h>
 
-//File imports
-#include "controlPacket.h"
+    //File imports
+    #include "controlPacket.h"
+    #include "telemetryPacket.h"
 
-//Variable definition
-int FAILSAFE_TIMEOUT_MS = 250;
-volatile unsigned long lastPacketTime;
+    //Method definition
+    void setupESPNOW();
+    void disableESPNOW();
+    void setupConnection();
+    void startConnection();
+    void sendPacket(controlPacket packet);
+    void onDataReceive(const esp_now_recv_info_t *info, const uint8_t *incomingData, int len);
+    telemetryPacket getLatestPacket();
+    bool isSignalActive();
+    int8_t getSignalStrength();
+    int8_t getSignalStrengthTranslated();
 
-//Method definition
-void setupESPNOW();
-void disableESPNOW();
-void setupConnection();
-void startConnection();
-void sendPacket(controlPacket packet);
-void onDataReceive(const esp_now_recv_info_t *info, const uint8_t *incomingData, int len);
-bool isSignalActive();

@@ -25,15 +25,27 @@ void setup(){
 }
 
 void loop(){
+  controlPacket outcomingPacket; //Outcoming packet init
+  
+  //Hardware reading
   joystickValues jsValues = readJoysticks();
-  controlPacket outcomingPacket;
+  Serial.printf("X: %5d | Y: %5d\r", jsValues.x, jsValues.y);
+
+  //Outcoming packet assembly
   outcomingPacket.x = jsValues.x;
   outcomingPacket.y = jsValues.y;
-
-  Serial.printf("X: %5d | Y: %5d\r", jsValues.x, jsValues.y);
   sendPacket(outcomingPacket);
+
   isSignalActive(); //TODO: Connection loss warn: LED/Buzzer, display
   //TODO: implement telemtry displaying
+
+  //Telemetry packet processing
+  telemetryPacket incomingPacket = getLatestPacket();
+  float batteryVoltage = incomingPacket.batteryVoltage;
+
+  Serial.printf("Signal strength: %1d\r", getSignalStrengthTranslated());
+  Serial.printf("Battery voltage: %.2f\r", batteryVoltage);
+  delay(10);
 }
 
 void hardwareSettings(){
