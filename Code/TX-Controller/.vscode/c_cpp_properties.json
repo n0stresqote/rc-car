@@ -8,11 +8,11 @@
         {
             "name": "PlatformIO",
             "includePath": [
-                "/home/lukas/School/MaturitniPrace/GraduationProjectRepo/TX-Controller/include",
-                "/home/lukas/School/MaturitniPrace/GraduationProjectRepo/TX-Controller/src",
+                "/home/lukas/School/MaturitniPrace/GraduationProjectRepo/Code/TX-Controller/include",
+                "/home/lukas/School/MaturitniPrace/GraduationProjectRepo/Code/TX-Controller/src",
                 "/home/lukas/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
                 "/home/lukas/.platformio/packages/framework-arduinoespressif32/libraries/Network/src",
-                "/home/lukas/School/MaturitniPrace/GraduationProjectRepo/Shared/src",
+                "/home/lukas/School/MaturitniPrace/GraduationProjectRepo/Code/Shared/src",
                 "/home/lukas/.platformio/packages/framework-arduinoespressif32/cores/esp32",
                 "/home/lukas/.platformio/packages/framework-arduinoespressif32-esp32-libs/dio_qspi/include",
                 "/home/lukas/.platformio/packages/framework-arduinoespressif32-esp32-libs/include/newlib/platform_include",
@@ -374,11 +374,11 @@
             "browse": {
                 "limitSymbolsToIncludedHeaders": true,
                 "path": [
-                    "/home/lukas/School/MaturitniPrace/GraduationProjectRepo/TX-Controller/include",
-                    "/home/lukas/School/MaturitniPrace/GraduationProjectRepo/TX-Controller/src",
+                    "/home/lukas/School/MaturitniPrace/GraduationProjectRepo/Code/TX-Controller/include",
+                    "/home/lukas/School/MaturitniPrace/GraduationProjectRepo/Code/TX-Controller/src",
                     "/home/lukas/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
                     "/home/lukas/.platformio/packages/framework-arduinoespressif32/libraries/Network/src",
-                    "/home/lukas/School/MaturitniPrace/GraduationProjectRepo/Shared/src",
+                    "/home/lukas/School/MaturitniPrace/GraduationProjectRepo/Code/Shared/src",
                     "/home/lukas/.platformio/packages/framework-arduinoespressif32/cores/esp32",
                     "/home/lukas/.platformio/packages/framework-arduinoespressif32-esp32-libs/dio_qspi/include",
                     "/home/lukas/.platformio/packages/framework-arduinoespressif32-esp32-libs/include/newlib/platform_include",

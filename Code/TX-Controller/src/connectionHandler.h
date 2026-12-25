@@ -13,6 +13,7 @@
     void disableESPNOW();
     void setupConnection();
     void startConnection();
+    void endConnection();
     void sendPacket(controlPacket packet);
     void onDataReceive(const esp_now_recv_info_t *info, const uint8_t *incomingData, int len);
     telemetryPacket getLatestPacket();

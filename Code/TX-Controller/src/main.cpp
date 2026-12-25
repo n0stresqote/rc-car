@@ -9,6 +9,8 @@
 #include "connectionHandler.h"
 #include "pins.h" 
 #include "controlPacket.h"
+#include "telemetryPacket.h"
+#include "controlPacket.h"
 
 
 //Method definitions
@@ -29,7 +31,6 @@ void loop(){
   
   //Hardware reading
   joystickValues jsValues = readJoysticks();
-  Serial.printf("X: %5d | Y: %5d\r", jsValues.x, jsValues.y);
 
   //Outcoming packet assembly
   outcomingPacket.x = jsValues.x;
@@ -43,8 +44,9 @@ void loop(){
   telemetryPacket incomingPacket = getLatestPacket();
   float batteryVoltage = incomingPacket.batteryVoltage;
 
-  Serial.printf("Signal strength: %1d\r", getSignalStrengthTranslated());
-  Serial.printf("Battery voltage: %.2f\r", batteryVoltage);
+  //Debug printing
+  Serial.printf("Joystick X: %5d | Joystick Y: %5d | Signal strength: %d | Battery Voltage: %.2fV   \r", jsValues.x, jsValues.y, getSignalStrengthTranslated(), batteryVoltage);
+
   delay(10);
 }
 

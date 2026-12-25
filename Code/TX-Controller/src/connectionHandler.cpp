@@ -9,7 +9,7 @@
 #include "telemetryPacket.h"
 
 //Variables
-uint8_t receiverAddress[] = {0x58, 0x2A, 0xBD, 0x60, 0xB7, 0x00};
+uint8_t rxAddress[] = {0x58, 0x2A, 0xBD, 0x60, 0xB7, 0x00};
 esp_now_peer_info_t peerInfo;
 bool isConnected = false;
 int8_t rssi;
@@ -17,6 +17,7 @@ int FAILSAFE_TIMEOUT_MS = 250;
 volatile unsigned long lastPacketTime;
 
 telemetryPacket incomingPacket;
+
 
 void setupESPNOW(){
     WiFi.mode(WIFI_STA);
@@ -31,7 +32,7 @@ void disableESPNOW(){
 }
 
 void setupConnection(){
-  memcpy(peerInfo.peer_addr, receiverAddress, 6);
+  memcpy(peerInfo.peer_addr, rxAddress, 6);
   peerInfo.channel = 0;
   peerInfo.encrypt = false;
 }
@@ -43,16 +44,16 @@ void startConnection(){
 
 void endConnection(){
     isConnected = false;
-    esp_now_del_peer(receiverAddress);
+    esp_now_del_peer(rxAddress);
 }
 
 void sendPacket(controlPacket outcomingPacket){
-    if(isConnected) {esp_now_send(receiverAddress, (uint8_t*) &outcomingPacket, sizeof(outcomingPacket));}
+    if(isConnected) {esp_now_send(rxAddress, (uint8_t*) &outcomingPacket, sizeof(outcomingPacket));}
 }
 
 void onDataReceive(const esp_now_recv_info_t *info, const uint8_t *incomingData, int len){
-    if(len == sizeof(incomingData)){
-        memcpy(&incomingPacket, incomingData, sizeof(incomingData));
+    if(len == sizeof(incomingPacket)){
+        memcpy(&incomingPacket, incomingData, sizeof(incomingPacket));
         rssi = info->rx_ctrl->rssi;
         lastPacketTime = millis();
     }

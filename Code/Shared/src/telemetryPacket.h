@@ -2,5 +2,5 @@
 #include <stdint.h>
 
 struct telemetryPacket{
-    _Float16 batteryVoltage;
+    float batteryVoltage;
 };
