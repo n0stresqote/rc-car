@@ -1,0 +1,3 @@
+Inner diameter: 10mm
+Outer diameter: 15mm
+Width: 4mm

@@ -1,0 +1,14 @@
+Differential bearing outer diameter: ~11.95mm; standardized: 12.00mm
+Differential bearing width: ~3.45mm; standardized: 3.50mm
+46T Gear stump diameter: 10.1mm; standardized: 10mm
+46T Gear stump width: ~3.5mm
+Shaft end inner diameter: ~6.25mm; standardized: 6.35mm (1/4")
+Shaft end width: ~3.50mm
+Inner gear diameter: 30mm
+Gear set total width: 15.1mm
+
+
+
+14.9+0.9 ----- 17.5
+15
+18.1
